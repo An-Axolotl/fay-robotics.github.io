@@ -908,7 +908,7 @@
       /* Projects: even grid of cards, image on top, short description below */
       #projects-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 1rem;
       }
 
@@ -951,7 +951,7 @@
       }
 
       .project-body {
-        padding: 0.75rem 0.9rem 0.9rem;
+        padding: 0.6rem 0.75rem 0.7rem;
       }
 
       .project-title {
@@ -1502,24 +1502,14 @@
       // filename to projectImages (Projects) or artImages (Art).
       // Projects: one card each. fit: 'contain' shows the whole image on white (CAD renders).
       const projects = [
-        { img: "muddsub.png", fit: "contain", title: "MuddSub (RoboSub)", url: "https://www.muddsub.org/",
-          desc: "Co-President of Harvey Mudd's RoboSub team: led 80+ members building autonomous underwater vehicles; semifinalist 2023 and 2024." },
-        { img: "alfie_ip.png", title: "Alfie AUV", url: "https://www.muddsub.org/",
-          desc: "MuddSub's competition AUV, Alfie, in the pool." },
-        { img: "CADFrontProfile.png", fit: "contain", title: "Crush AUV", url: "https://github.com/An-Axolotl/underwater-robot-cad",
-          desc: "Solo-designed half-size vision AUV: aluminum hull, printed carbon-fiber mounts, ducted T200 thrusters, ZED 2 stereo camera." },
-        { img: "MuddMap.png", title: "Visual SLAM", url: "https://www.muddsub.org/",
-          desc: "3D point-cloud map built with visual SLAM for MuddSub." },
-        { img: "rocket_launch.gif", title: "Level 1 Rocket", url: "https://github.com/An-Axolotl/rocket-level-1",
-          desc: "NAR Level 1 certification rocket, reaching 3,000+ ft on its first launch." },
-        { img: "dice_catch.gif", title: "Catching Robot Arm", url: "https://github.com/An-Axolotl/catching-everything-everywhere-robot-arm",
-          desc: "Sim-to-real RL: an xArm6 with a LEAP Hand catching thrown objects, trained in Isaac Gym." },
-        { img: "scara_arm.jpg", fit: "contain", title: "SCARA Arm", url: "https://github.com/An-Axolotl/scara-arm",
-          desc: "4-axis SCARA arm, 3D printed, wired and running from How To Mechatronics' open-source design." },
-        { img: "tactile_hand.jpg", title: "Tactile Robot Hand", url: "https://github.com/An-Axolotl/tactile-dextra-hand",
-          desc: "Fingertip tactile sensing with onboard processing, built for testing tactile catching." },
-        { img: "dextra_build.jpg", title: "House of Dextra Build Guide", url: "https://github.com/An-Axolotl/House_Of_Dextra_Build_Guide",
-          desc: "Build your own modular robot hand: printable parts and code for first tests." }
+        { img: "muddsub_alfie.jpg", title: "MuddSub", url: "https://www.muddsub.org/", desc: "RoboSub AUV team" },
+        { img: "CADFrontProfile.png", fit: "contain", title: "Crush AUV", url: "https://github.com/An-Axolotl/underwater-robot-cad", desc: "Stereo-vision AUV design" },
+        { img: "MuddMap.png", title: "Visual SLAM", url: "https://www.muddsub.org/", desc: "3D point-cloud map" },
+        { img: "rocket_launch.gif", title: "Level 1 Rocket", url: "https://github.com/An-Axolotl/rocket-level-1", desc: "3,000+ ft flight" },
+        { img: "dice_catch.gif", title: "Catching Arm", url: "https://github.com/An-Axolotl/catching-everything-everywhere-robot-arm", desc: "Sim-to-real RL catching" },
+        { img: "scara_arm.jpg", fit: "contain", title: "SCARA Arm", url: "https://github.com/An-Axolotl/scara-arm", desc: "3D-printed 4-axis arm" },
+        { img: "tactile_hand.jpg", title: "Tactile Hand", url: "https://github.com/An-Axolotl/tactile-dextra-hand", desc: "Fingertip touch sensing" },
+        { img: "dextra_build.jpg", title: "House of Dextra Build", url: "https://github.com/An-Axolotl/House_Of_Dextra_Build_Guide", desc: "Build a modular robot hand" }
       ];
 
       function buildProjects() {
