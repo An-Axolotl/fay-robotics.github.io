@@ -649,13 +649,12 @@
         }
       }
 
-      /* Art Section */
-      #art-grid {
+      /* Art grid */
+      #art-grid{
         column-count: 3;
         column-gap: 0.8rem;
       }
-
-      #art-grid img {
+      #art-grid img{
         width: 100%;
         display: block;
         margin-bottom: 0.8rem;
@@ -664,15 +663,13 @@
         break-inside: avoid;
         transition: opacity 0.2s ease, transform 0.2s ease;
       }
-
       #art-grid a,
-      #art-grid a:hover {
+      #art-grid a:hover{
         display: block;
         border-bottom: none;
         break-inside: avoid;
       }
-
-      #art-grid img:hover {
+      #art-grid img:hover{
         opacity: 0.85;
         transform: scale(1.01);
       }
@@ -684,13 +681,13 @@
       }
 
       @media (max-width: 768px) {
-        #art-grid {
+      #art-grid{
           column-count: 2;
         }
       }
 
       @media (max-width: 480px) {
-        #art-grid {
+      #art-grid{
           column-count: 1;
         }
       }
@@ -834,14 +831,12 @@
         border-color: var(--group-label);
         border-left-color: var(--group-label);
       }
-
       #art-grid img,
       #adventures-grid img {
         border-radius: 6px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
         transition: transform 0.25s ease, box-shadow 0.25s ease;
       }
-
       #art-grid img:hover,
       #adventures-grid img:hover {
         opacity: 1;
@@ -850,9 +845,9 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .publication-item:hover,
-        #art-grid img:hover,
-        #adventures-grid img:hover {
+      .publication-item:hover,
+      #art-grid img:hover,
+      #adventures-grid img:hover {
           transform: none;
         }
       }
@@ -866,6 +861,128 @@
       ::selection {
         background-color: #2a3341;
         color: #ffffff;
+      }
+    
+      /* Collapsible sections (Projects open by default; Art and Adventures start collapsed) */
+      .collapsible-header {
+        cursor: pointer;
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+        transition: background-color 0.2s ease;
+      }
+
+      .collapsible-header:hover,
+      .collapsible-header:focus-visible {
+        background-color: #18202d;
+        outline: none;
+      }
+
+      .collapsible-header .fa-chevron-down {
+        font-size: 0.9rem;
+        color: #7b879a;
+        transition: transform 0.25s ease;
+      }
+
+      .section-box.collapsed .collapsible-header .fa-chevron-down {
+        transform: rotate(-90deg);
+      }
+
+      .section-box.collapsed .collapsible-header {
+        margin-bottom: -1rem;
+        border-bottom: none;
+        border-radius: 8px;
+      }
+
+      .section-box.collapsed .collapsible-body {
+        display: none;
+      }
+
+      @media (max-width: 768px) {
+        .section-box.collapsed .collapsible-header {
+          margin-bottom: -0.6rem;
+        }
+      }
+    
+      /* Projects: even grid of cards, image on top, short description below */
+      #projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .project-card,
+      .project-card:hover {
+        display: flex;
+        flex-direction: column;
+        background-color: #131924;
+        border: 1px solid #232b38;
+        border-radius: 8px;
+        overflow: hidden;
+        color: inherit;
+        text-decoration: none;
+        border-bottom: 1px solid #232b38;
+      }
+
+      .project-card {
+        box-shadow: var(--shadow-card);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-raised);
+        border-color: #3a475c;
+      }
+
+      .project-card img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        display: block;
+        background-color: #0a0d13;
+        border-bottom: 1px solid #232b38;
+      }
+
+      .project-card img.fit-contain {
+        object-fit: contain;
+        background-color: #ffffff;
+      }
+
+      .project-body {
+        padding: 0.75rem 0.9rem 0.9rem;
+      }
+
+      .project-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 0.3rem;
+      }
+
+      .project-desc {
+        font-size: 0.82rem;
+        line-height: 1.45;
+        color: #9aa5b5;
+      }
+
+      @media (max-width: 768px) {
+        #projects-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 480px) {
+        #projects-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .project-card:hover {
+          transform: none;
+        }
       }
     </style>
   </head>
@@ -910,7 +1027,8 @@
         <nav class="topbar-links" aria-label="Sections">
           <a href="#about">About</a>
           <a href="#publications">Publications</a>
-          <a href="#art">Art &amp; Projects</a>
+          <a href="#projects">Projects</a>
+          <a href="#art">Art</a>
           <a href="#adventures">Adventures</a>
         </nav>
       </div>
@@ -1256,15 +1374,24 @@
       </section>
       <!-- /Publications section-box -->
 
-      <section class="section-box" id="art">
-      <h2>Art and Projects</h2>
-
-      <div id="art-grid"></div>
-      <p id="art-empty" style="display:none;">No art found yet.</p>
+      <section class="section-box collapsible" id="projects">
+      <h2 class="collapsible-header" role="button" tabindex="0" aria-expanded="true">Projects <i class="fas fa-chevron-down"></i></h2>
+      <div class="collapsible-body">
+      <div id="projects-grid"></div>
+      </div>
       </section>
 
-      <section class="section-box" id="adventures">
-      <h2>Adventures</h2>
+      <section class="section-box collapsible collapsed" id="art">
+      <h2 class="collapsible-header" role="button" tabindex="0" aria-expanded="false">Art <i class="fas fa-chevron-down"></i></h2>
+      <div class="collapsible-body">
+      <div id="art-grid"></div>
+      <p id="art-empty" style="display:none;">No art found yet.</p>
+      </div>
+      </section>
+
+      <section class="section-box collapsible collapsed" id="adventures">
+      <h2 class="collapsible-header" role="button" tabindex="0" aria-expanded="false">Adventures <i class="fas fa-chevron-down"></i></h2>
+      <div class="collapsible-body">
 
       <figure id="travel-map">
         <svg viewBox="0 0 960 470" role="img" aria-label="World map highlighting countries visited"></svg>
@@ -1273,6 +1400,7 @@
 
       <div id="adventures-grid"></div>
       <p id="adventures-empty" style="display:none;">No adventure photos found yet.</p>
+      </div>
       </section>
     </div>
 
@@ -1339,14 +1467,88 @@
         navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
       }
 
+      // Collapsible sections: click (or Enter/Space on) the header to toggle.
+      // A top-bar link or #hash pointing at a collapsed section opens it first.
+      function setSectionOpen(sec, open) {
+        sec.classList.toggle('collapsed', !open);
+        sec.querySelector('.collapsible-header').setAttribute('aria-expanded', String(open));
+        updateActiveLink();
+      }
+
+      document.querySelectorAll('.collapsible-header').forEach(header => {
+        const sec = header.closest('.section-box');
+        header.addEventListener('click', () => setSectionOpen(sec, sec.classList.contains('collapsed')));
+        header.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); header.click(); }
+        });
+      });
+
+      function openTarget(hash) {
+        const sec = hash && hash.length > 1 ? document.querySelector(hash) : null;
+        if (sec && sec.classList.contains('collapsed')) setSectionOpen(sec, true);
+      }
+
+      navLinks.forEach(a => a.addEventListener('click', () => openTarget(a.getAttribute('href'))));
+      window.addEventListener('hashchange', () => openTarget(location.hash));
+      openTarget(location.hash);
+
       window.addEventListener('scroll', updateActiveLink, { passive: true });
       window.addEventListener('resize', updateActiveLink);
       updateActiveLink();
     </script>
 
     <script>
-      // To add new art: drop the image file into the art/ folder, then add
-      // its filename to this list.
+      // To add an image: drop the file into the art/ folder, then add its
+      // filename to projectImages (Projects) or artImages (Art).
+      // Projects: one card each. fit: 'contain' shows the whole image on white (CAD renders).
+      const projects = [
+        { img: "muddsub.png", fit: "contain", title: "MuddSub (RoboSub)", url: "https://www.muddsub.org/",
+          desc: "Co-President of Harvey Mudd's RoboSub team: led 80+ members building autonomous underwater vehicles; semifinalist 2023 and 2024." },
+        { img: "alfie_ip.png", title: "Alfie AUV", url: "https://www.muddsub.org/",
+          desc: "MuddSub's competition AUV, Alfie, in the pool." },
+        { img: "CADFrontProfile.png", fit: "contain", title: "Crush AUV", url: "https://github.com/An-Axolotl/underwater-robot-cad",
+          desc: "Solo-designed half-size vision AUV: aluminum hull, printed carbon-fiber mounts, ducted T200 thrusters, ZED 2 stereo camera." },
+        { img: "MuddMap.png", title: "Visual SLAM", url: "https://www.muddsub.org/",
+          desc: "3D point-cloud map built with visual SLAM for MuddSub." },
+        { img: "rocket_launch.gif", title: "Level 1 Rocket", url: "https://github.com/An-Axolotl/rocket-level-1",
+          desc: "NAR Level 1 certification rocket, reaching 3,000+ ft on its first launch." },
+        { img: "dice_catch.gif", title: "Catching Robot Arm", url: "https://github.com/An-Axolotl/catching-everything-everywhere-robot-arm",
+          desc: "Sim-to-real RL: an xArm6 with a LEAP Hand catching thrown objects, trained in Isaac Gym." },
+        { img: "scara_arm.jpg", fit: "contain", title: "SCARA Arm", url: "https://github.com/An-Axolotl/scara-arm",
+          desc: "4-axis SCARA arm, 3D printed, wired and running from How To Mechatronics' open-source design." },
+        { img: "tactile_hand.jpg", title: "Tactile Robot Hand", url: "https://github.com/An-Axolotl/tactile-dextra-hand",
+          desc: "Fingertip tactile sensing with onboard processing, built for testing tactile catching." },
+        { img: "dextra_build.jpg", title: "House of Dextra Build Guide", url: "https://github.com/An-Axolotl/House_Of_Dextra_Build_Guide",
+          desc: "Build your own modular robot hand: printable parts and code for first tests." }
+      ];
+
+      function buildProjects() {
+        const grid = document.getElementById('projects-grid');
+        projects.forEach(p => {
+          const card = document.createElement('a');
+          card.className = 'project-card';
+          card.href = p.url;
+          card.target = '_blank';
+          card.rel = 'noopener';
+          const img = document.createElement('img');
+          img.src = 'art/' + p.img;
+          img.alt = p.title;
+          img.loading = 'lazy';
+          if (p.fit === 'contain') img.classList.add('fit-contain');
+          const body = document.createElement('div');
+          body.className = 'project-body';
+          const t = document.createElement('div');
+          t.className = 'project-title';
+          t.textContent = p.title;
+          const d = document.createElement('div');
+          d.className = 'project-desc';
+          d.textContent = p.desc;
+          body.append(t, d);
+          card.append(img, body);
+          grid.appendChild(card);
+        });
+      }
+
       const artImages = [
         "transformations.png",
         "cubist.png",
@@ -1354,59 +1556,48 @@
         "stars.jpg",
         "slam.png",
         "bus.png",
-        "CADFrontProfile.png",
         "bowl.png",
-        "crush.png",
         "lavalamps.png",
         "truck.jpeg",
         "sunflower.jpg",
         "wood.png",
-        "alfie_ip.png",
         "dynamics.png",
         "naut.png",
         "lampprint.png",
-        "MuddMap.png",
-        "street.jpeg",
-        "muddsub.png",
-        "dice_catch.gif",
-        "rocket_launch.gif"
+        "street.jpeg"
       ];
 
-      // Images that open a project page when clicked.
-      // Each entry is [url, hover title].
-      const artLinks = {
-        "muddsub.png": ["https://www.muddsub.org/", "Mudd Sub"],
-        "alfie_ip.png": ["https://www.muddsub.org/", "Mudd Sub"],
-        "CADFrontProfile.png": ["https://www.muddsub.org/", "Mudd Sub"],
-        "crush.png": ["https://www.muddsub.org/", "Mudd Sub"],
-        "dice_catch.gif": ["https://github.com/An-Axolotl/catching-everything-everywhere-robot-arm", "Catching Everything Everywhere Robot Arm"],
-        "rocket_launch.gif": ["https://github.com/An-Axolotl/rocket-level-1", "Level 1 Rocket"]
-      };
+      // Art images that open a page when clicked. Each entry is [url, hover title].
+      const imageLinks = {};
 
-      const artGrid = document.getElementById('art-grid');
-
-      if (artImages.length) {
-        artImages.forEach(filename => {
+      function buildGrid(gridId, images, emptyId) {
+        const grid = document.getElementById(gridId);
+        if (!images.length) {
+          if (emptyId) document.getElementById(emptyId).style.display = 'block';
+          return;
+        }
+        images.forEach(filename => {
           const img = document.createElement('img');
           img.src = 'art/' + filename;
-          img.alt = artLinks[filename] ? artLinks[filename][1]
+          img.alt = imageLinks[filename] ? imageLinks[filename][1]
             : filename.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
           img.loading = 'lazy';
-          if (artLinks[filename]) {
+          if (imageLinks[filename]) {
             const link = document.createElement('a');
-            link.href = artLinks[filename][0];
+            link.href = imageLinks[filename][0];
             link.target = '_blank';
             link.rel = 'noopener';
-            link.title = artLinks[filename][1];
+            link.title = imageLinks[filename][1];
             link.appendChild(img);
-            artGrid.appendChild(link);
+            grid.appendChild(link);
           } else {
-            artGrid.appendChild(img);
+            grid.appendChild(img);
           }
         });
-      } else {
-        document.getElementById('art-empty').style.display = 'block';
       }
+
+      buildProjects();
+      buildGrid('art-grid', artImages, 'art-empty');
     </script>
 
     <script>
