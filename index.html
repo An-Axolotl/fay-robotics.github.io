@@ -26,12 +26,14 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="dark light">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#15181e" media="(prefers-color-scheme: dark)">
 
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
     
@@ -1043,7 +1045,7 @@
       }
 
       /* Light theme: follows the visitor's system setting (dark is the default above) */
-      :root { color-scheme: dark light; }
+      :root { color-scheme: light dark; }
       @media (prefers-color-scheme: light) {
         :root {
           --accent: #1f6fd1;
@@ -1096,6 +1098,154 @@
         .project-media.white { background-color: #ffffff; }
         .project-link { color: #55606f; border-color: #d5dbe4; }
         .project-desc { color: #55606f; }
+      }
+
+      /* ===== al-folio-style theme (preview) ===== */
+      :root {
+        --af-bg: #15181e; --af-text: #e6e8ec; --af-muted: #9aa1ad; --af-theme: #5cc8c2;
+        --af-divider: #2a2f38; --af-card: #1c2028; --accent: #5cc8c2;
+        --shadow-card: none; --shadow-raised: 0 6px 18px rgba(0,0,0,0.35);
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --af-bg: #f7f8fa; --af-text: #1d2129; --af-muted: #636b78; --af-theme: #0e7c80;
+          --af-divider: #e1e4ea; --af-card: #ffffff; --accent: #0e7c80;
+          --shadow-raised: 0 6px 18px rgba(0,0,0,0.08);
+        }
+      }
+      body { background-color: var(--af-bg); color: var(--af-text); font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; }
+      a, a:hover { border-bottom: none; }
+      #main { max-width: 1020px; }
+
+      /* nav: right-aligned links, no bar */
+      #topbar { background-color: var(--af-bg); border-bottom: 1px solid var(--af-divider); backdrop-filter: none; }
+      .topbar-name h1 { font-family: 'Roboto', sans-serif; font-weight: 300; font-size: 1.15rem; color: var(--af-text); }
+      .topbar-name h1 span { color: var(--af-text); }
+      .topbar-links a { color: var(--af-text); background: none !important; box-shadow: none !important; font-weight: 400; }
+      .topbar-links a:hover, .topbar-links a.active { color: var(--af-theme); }
+
+      /* header: big thin name, bio left, photo right */
+      .page-name { font-family: 'Roboto', sans-serif; font-weight: 300; font-size: 2.6rem; color: var(--af-text); margin: 0 0 0.2rem; line-height: 1.2; }
+      .page-sub { color: var(--af-muted); font-size: 0.95rem; margin-bottom: 1.1rem !important; }
+      #container { grid-template-columns: minmax(0, 1fr) 210px; gap: 2.5rem; align-items: start; margin-bottom: 2rem; }
+      #intro-image { order: 2; margin-top: 4.2rem; }
+      #header-content { order: 1; }
+      #intro-image img { border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+      .social-links a { color: var(--af-text); }
+      .social-links a:hover { color: var(--af-theme); }
+      #intro-text p { color: var(--af-text); font-size: 1rem; line-height: 1.65; margin-bottom: 0.9rem; }
+      #intro-text a, .publication-authors a, .publication-title a:hover { color: var(--af-theme); border-bottom: none; }
+      #intro-text a:hover { color: var(--af-theme); text-decoration: underline; border-bottom: none; }
+
+      /* sections: no boxes, thin large headings */
+      .section-box { background: none; border: none; box-shadow: none; padding: 0; margin-bottom: 2.5rem; border-radius: 0; overflow: visible; }
+      .section-box h2, h2 { font-family: 'Roboto', sans-serif; font-weight: 300; font-size: 1.9rem; color: var(--af-text); background: none; border-bottom: none; padding: 0 0 0.6rem; margin: 0 0 0.6rem; letter-spacing: 0; }
+      .collapsible-header:focus-visible { background: none; outline: 1px dashed var(--af-divider); }
+      .collapsible-header .fa-chevron-down { color: var(--af-muted); }
+      .pub-group-label { color: var(--af-muted); font-weight: 500; }
+      .pub-group-label::after { background: var(--af-divider); }
+      .pub-divider { color: var(--af-text); font-family: 'Roboto', sans-serif; font-weight: 300; }
+      .pub-divider::after { background-color: var(--af-divider); }
+
+      /* publications: thumbnail left, text right, no cards */
+      .publication-item, .pub-group .publication-item {
+        background-color: var(--af-card); border: 1px solid var(--af-divider); border-left: 3px solid var(--af-theme); border-radius: 6px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        padding: 1.1rem 1.2rem; margin: 0 0 0.9rem; grid-template-columns: 340px minmax(0, 1fr); column-gap: 1.6rem; align-items: start;
+      }
+      .publication-item:hover, .pub-group .publication-item:hover { box-shadow: var(--shadow-raised); border-color: var(--af-divider); border-left-color: var(--af-theme); }
+      .publication-thumbnail video, .publication-thumbnail img { border: none; border-radius: 3px; }
+      .publication-content, .publication-title, .publication-title a, .publication-authors, .publication-tldr span.tldr-label { color: var(--af-text); }
+      .publication-title { font-family: 'Roboto', sans-serif; font-weight: 500; font-size: 1rem; line-height: 1.4; margin-bottom: 0.15rem; }
+      .publication-authors { font-size: 0.9rem; }
+      .publication-authors .author-me { font-weight: 500; text-decoration: none; border-bottom: none; }
+      .publication-venue { color: var(--af-text); font-style: italic; font-size: 0.9rem; }
+      .publication-tldr { color: var(--af-muted); font-size: 0.88rem; }
+      .publication-thumbnail .publication-links { margin-top: 0.55rem; column-gap: 0.4rem; row-gap: 0.4rem; }
+      .pub-btn, .publication-links a.pub-btn {
+        background: none; color: var(--af-text); border: 1px solid var(--af-text); border-radius: 2px;
+        font-size: 0.68rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; padding: 0.15rem 0.5rem; box-shadow: none;
+      }
+      .pub-btn:hover, .pub-btn.active, .publication-links a.pub-btn:hover { background: none; color: var(--af-theme); border-color: var(--af-theme); }
+      .pub-dropdown pre { background-color: var(--af-card); border-color: var(--af-divider); color: var(--af-text); }
+      .pub-dropdown-inner { color: var(--af-text); }
+
+      /* projects: flat cards */
+      .project-card, .project-card:hover { background-color: var(--af-card); border: 1px solid var(--af-divider); border-radius: 4px; box-shadow: none; }
+      .project-card:hover { box-shadow: var(--shadow-raised); }
+      .project-media { border-bottom: 1px solid var(--af-divider); }
+      .project-tag { color: var(--af-theme); }
+      .project-title { color: var(--af-text); font-family: 'Roboto', sans-serif; font-weight: 500; }
+      .project-desc { color: var(--af-muted); }
+      .project-link { color: var(--af-text); border-color: var(--af-text); border-radius: 2px; text-transform: uppercase; font-size: 0.66rem; }
+      .project-card:hover .project-link { color: var(--af-theme); border-color: var(--af-theme); }
+
+      /* art / adventures / map */
+      #art-grid img, #adventures-grid img { border-color: var(--af-divider); }
+      #travel-map { background-color: var(--af-card); border-color: var(--af-divider); box-shadow: none; }
+      #travel-map figcaption { color: var(--af-muted); }
+      ::selection { background-color: var(--af-theme); color: var(--af-bg); }
+
+
+      /* serif display font for titles */
+      .page-name, .section-box h2, h2, .pub-divider, .topbar-name h1, .topbar-name h1 span {
+        font-family: 'Source Serif 4', Georgia, serif;
+      }
+      .page-name { font-weight: 500; font-size: 2.7rem; letter-spacing: -0.01em; margin-bottom: 0.9rem; }
+      .section-box h2, h2 { font-weight: 500; font-size: 1.85rem; letter-spacing: -0.005em; }
+      .pub-divider { font-weight: 500; font-size: 1.3rem; }
+      .topbar-name h1, .topbar-name h1 span { font-weight: 500; font-size: 1.2rem; }
+
+      /* Beyond Research: tab bar */
+      .tabbar { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--af-divider); margin: 0.2rem 0 1.25rem; }
+      .tab {
+        appearance: none; background: none; border: none; cursor: pointer;
+        font: 500 0.95rem 'Roboto', sans-serif; color: var(--af-muted);
+        padding: 0.6rem 1rem 0.65rem; margin-bottom: -1px; border-bottom: 2px solid transparent;
+        display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.15s, border-color 0.15s;
+      }
+      .tab-icon { width: 1.55rem; height: 1.55rem; overflow: visible; transition: transform 0.2s ease; }
+      .tab:hover .tab-icon, .tab[aria-selected="true"] .tab-icon { transform: rotate(-8deg) scale(1.08); }
+      @media (prefers-reduced-motion: reduce) { .tab-icon { transition: none; } }
+      .tab:hover { color: var(--af-text); }
+      .tab[aria-selected="true"] { color: var(--af-theme); border-bottom-color: var(--af-theme); }
+      .tab:focus-visible { outline: 2px solid var(--af-theme); outline-offset: 2px; border-radius: 3px; }
+      .tabpanel { animation: tabfade 0.2s ease; }
+      @keyframes tabfade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .tabpanel { animation: none; } }
+      @media (max-width: 480px) { .tab { padding: 0.55rem 0.6rem; font-size: 0.88rem; } }
+
+      /* profile social icons: larger */
+      .social-links { gap: 1.6rem; margin-top: 1.2rem; }
+      .social-links a { font-size: 1.9rem; }
+      .social-links a:hover { transform: translateY(-2px); }
+
+      /* clear section headers: full-width rule + accent bar, more space between sections */
+      .section-box { margin-top: 3.2rem; }
+      .section-box > h2 {
+        position: relative; font-size: 2.1rem; padding: 0 0 0.7rem; margin: 0 0 1.4rem;
+        border-bottom: 1px solid var(--af-divider);
+      }
+      .section-box > h2::after {
+        content: ""; position: absolute; left: 0; bottom: -2px; width: 56px; height: 3px;
+        border-radius: 2px; background: var(--af-theme);
+      }
+      .tab-icon { width: 1.8rem !important; height: 1.8rem !important; }
+
+      /* animated tab icons (same motion as the banner robot) */
+      .tab-icon .icon-bob { animation: robot-bob 2.6s ease-in-out infinite; transform-box: fill-box; }
+      .tab-icon .icon-hammer { animation: hammer-tap 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 85% 85%; }
+      .tab-icon .icon-brush { animation: brush-wiggle 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+      @keyframes hammer-tap { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-14deg); } 80% { transform: rotate(4deg); } }
+      @keyframes brush-wiggle { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(10deg); } }
+      .tab-emoji { font-size: 1.45rem; line-height: 1; display: inline-block; transition: transform 0.2s ease; }
+      .tab:hover .tab-emoji, .tab[aria-selected="true"] .tab-emoji { transform: rotate(-8deg) scale(1.08); }
+      @media (prefers-reduced-motion: reduce) { .tab-icon .icon-bob, .tab-icon .icon-hammer, .tab-icon .icon-brush { animation: none; } }
+      .af-links { margin-top: 0.5rem; justify-content: flex-start; }
+      @media (max-width: 768px) {
+        #container { grid-template-columns: 1fr; }
+        #intro-image { order: 0; margin-top: 0; max-width: 220px; }
+        .publication-item, .pub-group .publication-item { grid-template-columns: 1fr; row-gap: 0.6rem; }
       }
     </style>
   </head>
@@ -1170,6 +1320,7 @@
           </div>
           
           <div id="header-content">
+            <h1 class="page-name">Kehlani Fay</h1>
             
             <div id="intro-text">
               <p>
@@ -1487,25 +1638,24 @@
       </section>
       <!-- /Publications section-box -->
 
-      <section class="section-box collapsible" id="projects">
-      <h2 class="collapsible-header" role="button" tabindex="0" aria-expanded="true">Projects <i class="fas fa-chevron-down"></i></h2>
-      <div class="collapsible-body">
+      <section class="section-box" id="beyond">
+      <h2>Beyond Research</h2>
+      <div class="tabbar" role="tablist" aria-label="Beyond research">
+        <button class="tab" role="tab" id="tab-projects" aria-controls="projects" aria-selected="true"><span class="tab-emoji" aria-hidden="true">🛠️</span>Projects</button>
+        <button class="tab" role="tab" id="tab-art" aria-controls="art" aria-selected="false" tabindex="-1"><span class="tab-emoji" aria-hidden="true">🎨</span>Art</button>
+        <button class="tab" role="tab" id="tab-adventures" aria-controls="adventures" aria-selected="false" tabindex="-1"><span class="tab-emoji" aria-hidden="true">🏔️</span>Adventures</button>
+      </div>
+
+      <div class="tabpanel" id="projects" role="tabpanel" aria-labelledby="tab-projects">
       <div id="projects-grid"></div>
       </div>
-      </section>
 
-      <section class="section-box collapsible collapsed" id="art">
-      <h2 class="collapsible-header" role="button" tabindex="0" aria-expanded="false">Art <i class="fas fa-chevron-down"></i></h2>
-      <div class="collapsible-body">
+      <div class="tabpanel" id="art" role="tabpanel" aria-labelledby="tab-art" hidden>
       <div id="art-grid"></div>
       <p id="art-empty" style="display:none;">No art found yet.</p>
       </div>
-      </section>
 
-      <section class="section-box collapsible collapsed" id="adventures">
-      <h2 class="collapsible-header" role="button" tabindex="0" aria-expanded="false">Adventures <i class="fas fa-chevron-down"></i></h2>
-      <div class="collapsible-body">
-
+      <div class="tabpanel" id="adventures" role="tabpanel" aria-labelledby="tab-adventures" hidden>
       <figure id="travel-map">
         <svg viewBox="0 0 960 470" role="img" aria-label="World map highlighting countries visited"></svg>
         <figcaption><span class="map-swatch"></span>Slowly exploring a very big world</figcaption>
@@ -1565,45 +1715,59 @@
 
     <script>
       // Highlight the top-bar link for the section currently in view.
+      // Projects / Art / Adventures are tabs inside #beyond: they share its position,
+      // and the link for the open tab is the one highlighted.
       const navLinks = document.querySelectorAll('.topbar-links a');
-      const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href')));
+      const tabs = [...document.querySelectorAll('.tab')];
+      const beyond = document.getElementById('beyond');
+      const isTab = id => tabs.some(t => t.getAttribute('aria-controls') === id);
+      const anchorOf = a => { const id = a.getAttribute('href').slice(1); return isTab(id) ? beyond : document.getElementById(id); };
+
+      function currentTab() { return tabs.find(t => t.getAttribute('aria-selected') === 'true').getAttribute('aria-controls'); }
 
       function updateActiveLink() {
         const offset = document.getElementById('topbar').offsetHeight + 24;
-        let current = sections[0];
-        sections.forEach(sec => {
+        let current = anchorOf(navLinks[0]);
+        [...new Set([...navLinks].map(anchorOf))].forEach(sec => {
           if (sec.getBoundingClientRect().top - offset <= 0) current = sec;
         });
-        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
-          current = sections[sections.length - 1];
-        }
-        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) current = beyond;
+        const id = current === beyond ? currentTab() : current.id;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
       }
 
-      // Collapsible sections: click (or Enter/Space on) the header to toggle.
-      // A top-bar link or #hash pointing at a collapsed section opens it first.
-      function setSectionOpen(sec, open) {
-        sec.classList.toggle('collapsed', !open);
-        sec.querySelector('.collapsible-header').setAttribute('aria-expanded', String(open));
+      function selectTab(id, focus) {
+        tabs.forEach(t => {
+          const on = t.getAttribute('aria-controls') === id;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+          if (on && focus) t.focus();
+        });
         updateActiveLink();
       }
 
-      document.querySelectorAll('.collapsible-header').forEach(header => {
-        const sec = header.closest('.section-box');
-        header.addEventListener('click', () => setSectionOpen(sec, sec.classList.contains('collapsed')));
-        header.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); header.click(); }
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => { selectTab(t.getAttribute('aria-controls')); history.replaceState(null, '', '#' + t.getAttribute('aria-controls')); });
+        t.addEventListener('keydown', e => {
+          const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (d) { e.preventDefault(); selectTab(tabs[(i + d + tabs.length) % tabs.length].getAttribute('aria-controls'), true); }
         });
       });
 
-      function openTarget(hash) {
-        const sec = hash && hash.length > 1 ? document.querySelector(hash) : null;
-        if (sec && sec.classList.contains('collapsed')) setSectionOpen(sec, true);
+      function openTarget(hash, scroll) {
+        const id = hash && hash.length > 1 ? hash.slice(1) : '';
+        if (!isTab(id)) return false;
+        selectTab(id);
+        if (scroll) beyond.scrollIntoView({ behavior: 'smooth' });
+        return true;
       }
 
-      navLinks.forEach(a => a.addEventListener('click', () => openTarget(a.getAttribute('href'))));
-      window.addEventListener('hashchange', () => openTarget(location.hash));
-      openTarget(location.hash);
+      navLinks.forEach(a => a.addEventListener('click', e => {
+        if (openTarget(a.getAttribute('href'), true)) { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); }
+      }));
+      window.addEventListener('hashchange', () => openTarget(location.hash, true));
+      openTarget(location.hash, true);
 
       window.addEventListener('scroll', updateActiveLink, { passive: true });
       window.addEventListener('resize', updateActiveLink);
@@ -1846,5 +2010,12 @@
         .catch(() => { document.getElementById('travel-map').style.display = 'none'; });
     </script>
 
+    <script>
+      // al-folio layout: buttons sit under the text, not under the thumbnail
+      document.querySelectorAll('.publication-item').forEach(it => {
+        const l = it.querySelector('.publication-thumbnail .publication-links'), c = it.querySelector('.publication-content');
+        if (l && c) { l.classList.add('af-links'); c.appendChild(l); }
+      });
+    </script>
   </body>
 </html>
