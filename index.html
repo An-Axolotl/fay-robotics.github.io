@@ -26,6 +26,7 @@
     
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
 
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -947,7 +948,7 @@
         position: relative;
         aspect-ratio: 4 / 3;
         overflow: hidden;
-        background-color: #0a0d13;
+        background-color: #0f141c;
         border-bottom: 1px solid #232b38;
       }
 
@@ -958,39 +959,61 @@
         background-image: var(--bg);
         background-size: cover;
         background-position: center;
-        filter: blur(18px) brightness(0.75);
+        display: none;
       }
 
-      .project-media.white::before {
-        background-image: none;
-        background-color: #ffffff;
-        filter: none;
-      }
+      .project-media.white { background-color: #ffffff; }
 
+      .project-media.cover img { object-fit: cover; }
       .project-media img {
         position: relative;
         width: 100%;
         height: 100%;
         object-fit: contain;
         display: block;
+        transition: transform 0.35s ease;
       }
 
+      .project-card:hover .project-media img { transform: scale(1.02); }
+
       .project-body {
-        padding: 0.6rem 0.75rem 0.7rem;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.85rem 1rem 0.9rem;
       }
 
       .project-title {
-        font-size: 0.95rem;
+        font-size: 1.02rem;
         font-weight: 600;
+        letter-spacing: -0.01em;
         color: #ffffff;
-        margin-bottom: 0.3rem;
+        margin-bottom: 0.15rem;
       }
 
       .project-desc {
-        font-size: 0.82rem;
+        font-size: 0.86rem;
         line-height: 1.45;
         color: #9aa5b5;
       }
+
+      .project-link {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #9aa5b5;
+        border: 1px solid #2a3341;
+        border-radius: 999px;
+        padding: 0.18rem 0.6rem;
+        white-space: nowrap;
+        transition: color 0.2s, border-color 0.2s;
+      }
+
+      .project-card:hover .project-link { color: var(--accent); border-color: var(--accent); }
 
       @media (max-width: 768px) {
         #projects-grid .project-card {
@@ -1008,6 +1031,62 @@
         .project-card:hover {
           transform: none;
         }
+      }
+
+      /* Light theme: follows the visitor's system setting (dark is the default above) */
+      :root { color-scheme: dark light; }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --accent: #1f6fd1;
+          --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 18px rgba(16, 24, 40, 0.08);
+          --shadow-raised: 0 2px 4px rgba(16, 24, 40, 0.08), 0 14px 32px rgba(16, 24, 40, 0.14);
+        }
+        body { background-color: #f6f7f9; color: #1b212c; }
+        a { color: #4a5567; }
+        a:hover { color: #0b0f16; border-bottom-color: #4a5567; }
+        #topbar { background-color: rgba(246, 247, 249, 0.92); border-bottom-color: #dfe3ea; }
+        .topbar-links a { color: #55606f; }
+        .topbar-links a:hover, .topbar-links a.active { color: #0b0f16; background-color: #e8ecf2; }
+        h1, h2, h3, .social-links a, #intro-text p,
+        .publication-content, .publication-title, .publication-title a,
+        .publication-authors, .publication-authors a, .publication-tldr span.tldr-label,
+        .pub-divider, .project-title { color: #11161f; }
+        h2 { border-bottom-color: #e3e7ee; }
+        #intro-text a { color: #11161f; border-bottom-color: #a9b3c2; }
+        .section-box { background-color: #ffffff; border-color: #dfe3ea; }
+        .section-box h2 { color: #11161f; background-color: #f1f4f8; border-bottom-color: #dfe3ea; }
+        .publication-item { background-color: #f8fafc; border-color: #e1e6ed; }
+        .publication-item:hover, .project-card:hover { border-color: #b9c3d1; }
+        .publication-thumbnail video, #art-grid img, #adventures-grid img { border-color: #e1e6ed; }
+        .publication-venue, .pub-dropdown-inner { color: #3d4757; }
+        .publication-tldr { color: #2a3240; }
+        .publication-links a { color: #4a5567; }
+        .pub-btn, .publication-links a.pub-btn { background-color: #1b212c; border-color: #1b212c; color: #ffffff; }
+        .pub-btn:hover, .pub-btn.active, .publication-links a.pub-btn:hover { background-color: var(--accent); border-color: var(--accent); color: #ffffff; }
+        .pub-divider::after { background-color: #dfe3ea; }
+        .pub-group { --group-border: #c9dbec; --group-item-bg: #f2f7fc; --group-label: #2f6a9e; }
+        .pub-group--codesign { --group-border: #d3d6f0; --group-item-bg: #f4f5fd; --group-label: #4a4fa3; }
+        .pub-group--control { --group-border: #cfd9e6; --group-item-bg: #f3f6fa; --group-label: #3c5a80; }
+        .pub-dropdown pre { background-color: #f1f4f8; border-color: #dfe3ea; color: #1c4f8a; }
+        #art-empty, #adventures-empty, .collapsible-header .fa-chevron-down { color: #6b7686; }
+        #travel-map { background-color: #f8fafc; border-color: #e1e6ed; }
+        #travel-map .country { fill: #d9dee6; stroke: #ffffff; }
+        #travel-map .country.visited { fill: #2e9e68; }
+        #travel-map .visited-dot { fill: #2e9e68; stroke: #ffffff; }
+        #travel-map .country.visited:hover { fill: #45b87f; }
+        .map-swatch { background-color: #2e9e68; }
+        #travel-map figcaption { color: #55606f; }
+        #intro-image img { box-shadow: 0 2px 4px rgba(16, 24, 40, 0.08), 0 12px 28px rgba(16, 24, 40, 0.14); }
+        #adventures-grid img { box-shadow: 0 2px 8px rgba(16, 24, 40, 0.12); }
+        ::selection { background-color: #cfe0f5; color: #0b0f16; }
+        .collapsible-header:focus-visible { background-color: #e8ecf2; }
+        .project-card, .project-card:hover { background-color: #ffffff; border-color: #dfe3ea; }
+        .project-card:hover { border-color: #b9c3d1; }
+        .project-media { border-bottom-color: #dfe3ea; }
+        .project-media { background-color: #eef1f5; }
+        .project-media.white { background-color: #ffffff; }
+        .project-link { color: #55606f; border-color: #d5dbe4; }
+        .project-desc { color: #55606f; }
       }
     </style>
   </head>
@@ -1529,7 +1608,7 @@
       const projects = [
         { img: "muddsub_alfie.jpg", title: "MuddSub", url: "https://www.muddsub.org/", desc: "RoboSub AUV team" },
         { img: "CADFrontProfile.png", fit: "contain", title: "Crush AUV", url: "https://github.com/An-Axolotl/underwater-robot-cad", desc: "Stereo-vision AUV design" },
-        { img: "MuddMap.png", title: "Visual SLAM", url: "https://www.muddsub.org/", desc: "3D point-cloud map" },
+        { img: "MuddMap.png", fit: "cover", title: "Visual SLAM", url: "https://www.muddsub.org/", desc: "3D point-cloud map" },
         { img: "rocket_launch.gif", title: "Level 1 Rocket", url: "https://github.com/An-Axolotl/rocket-level-1", desc: "3,000+ ft flight" },
         { img: "dice_catch.gif", title: "Catching Arm", url: "https://github.com/An-Axolotl/catching-everything-everywhere-robot-arm", desc: "Sim-to-real RL catching" },
         { img: "scara_arm.jpg", fit: "contain", title: "SCARA Arm", url: "https://github.com/An-Axolotl/scara-arm", desc: "3D-printed 4-axis arm" },
@@ -1550,7 +1629,7 @@
           img.alt = p.title;
           img.loading = 'lazy';
           const media = document.createElement('div');
-          media.className = 'project-media' + (p.fit === 'contain' ? ' white' : '');
+          media.className = 'project-media' + (p.fit === 'contain' ? ' white' : '') + (p.fit === 'cover' ? ' cover' : '');
           media.style.setProperty('--bg', `url("art/${p.img}")`);
           media.appendChild(img);
           const body = document.createElement('div');
@@ -1561,7 +1640,13 @@
           const d = document.createElement('div');
           d.className = 'project-desc';
           d.textContent = p.desc;
-          body.append(t, d);
+          const text = document.createElement('div');
+          text.append(t, d);
+          const gh = p.url.includes('github.com');
+          const link = document.createElement('span');
+          link.className = 'project-link';
+          link.innerHTML = gh ? '<i class="fab fa-github"></i> Code' : '<i class="fas fa-globe"></i> Website';
+          body.append(text, link);
           card.append(media, body);
           grid.appendChild(card);
         });
