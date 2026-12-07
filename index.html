@@ -907,9 +907,15 @@
     
       /* Projects: even grid of cards, image on top, short description below */
       #projects-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 1rem;
+      }
+
+      #projects-grid .project-card {
+        flex: 0 0 calc((100% - 2rem) / 3);
+        min-width: 0;
       }
 
       .project-card,
@@ -968,14 +974,14 @@
       }
 
       @media (max-width: 768px) {
-        #projects-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+        #projects-grid .project-card {
+          flex-basis: calc((100% - 1rem) / 2);
         }
       }
 
       @media (max-width: 480px) {
-        #projects-grid {
-          grid-template-columns: minmax(0, 1fr);
+        #projects-grid .project-card {
+          flex-basis: 100%;
         }
       }
 
